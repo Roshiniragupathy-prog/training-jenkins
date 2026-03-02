@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    image: roshiniragupathy/next_stack-backend:latest
+    ports:
+      - "5001:5000"
+    volumes:
+      - backend_data:/app/logs
+
+  frontend:
+    build: ./frontend
+    image: roshiniragupathy/next_stack-frontend:latest
+    ports:
+      - "3001:3000"
+    depends_on:
+      - backend
+
+volumes:
+  backend_data:     
